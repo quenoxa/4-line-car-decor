@@ -270,7 +270,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
                 <motion.div
                   key={card.id}
                   initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: card.floatY }}
+                  animate={{ opacity: 1, y: [...card.floatY] }}
                   transition={{
                     opacity: { duration: 0.55, delay: 0.4 + idx * 0.12 },
                     y: {
