@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root {
+  /* Official 4 LINE CAR DECORS Brand Palette (No Red) */
+  --brand-yellow: #f4e11b;
+  --brand-blue: #0035ad;
+  --brand-black: #080b12;
+  --brand-white: #ffffff;
+
+  --surface-primary: #ffffff;
+  --surface-dark: #080b12;
+  --surface-blue: #0035ad;
+  --hairline-light: rgba(8, 11, 18, 0.12);
+  --hairline-dark: rgba(255, 255, 255, 0.16);
+}
+
+@theme inline {
+  --color-brand-yellow: #f4e11b;
+  --color-brand-blue: #0035ad;
+  --color-brand-black: #080b12;
+  --color-brand-white: #ffffff;
+  --font-display: var(--font-barlow-condensed);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface-primary);
+  color: var(--brand-black);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  background-color: var(--surface-primary);
+  color: var(--brand-black);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono-spec {
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Minimalist scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(8, 11, 18, 0.22);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0035ad;
+}
+
+/* Hide scrollbars cleanly for horizontal filter bars on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Backward-compat subtle surface for admin console panels */
+.studio-card {
+  background: #080b12;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Infinite staggered portrait gallery marquee */
+@keyframes reelsMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.reels-track {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: max-content;
+  will-change: transform;
+  animation: reelsMarquee 44s linear infinite;
+}
+
+.reels-viewport:hover .reels-track {
+  animation-play-state: paused;
+}
+
+.reel-card:nth-child(odd) {
+  transform: translateY(-14px);
+}
+
+.reel-card:nth-child(even) {
+  transform: translateY(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reels-track {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
